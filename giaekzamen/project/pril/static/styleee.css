@@ -1,0 +1,92 @@
+body {
+    font-family: "Times New Roman", serif;
+    background-color: #FFFFFF; /* основной фон */
+}
+
+/* Заголовки */
+h1, h2 {
+    text-align: center;
+}
+
+/* Карточка товара */
+.product {
+    display: flex;
+    border: 1px solid black;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #7FFF00; /* дополнительный фон */
+}
+
+/* если товара нет */
+.no_stock {
+    background-color: lightblue;
+}
+
+/* если скидка больше 15% */
+.big_discount {
+    background-color: #2E8B57;
+}
+
+/* Фото */
+.photo {
+    width: 120px;
+    height: 120px;
+    margin-right: 10px;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+}
+
+/* Информация */
+.info {
+    flex: 1;
+}
+
+/* Блок скидки */
+.discount {
+    width: 120px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Цена */
+.old_price {
+    color: red;
+    text-decoration: line-through;
+}
+
+.new_price {
+    color: black;
+    font-weight: bold;
+}
+
+/* Кнопки и ссылки (акцент) */
+a, button {
+    background-color: #00FA9A;
+    padding: 5px 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.message {
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid;
+}
+
+.message.error {
+    background: #ffd6d6;
+    border-color: red;
+}
+
+.message.warning {
+    background: #fff3cd;
+    border-color: orange;
+}
+
+.message.success {
+    background: #d4edda;
+    border-color: green;
+}

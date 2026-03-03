@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="{% static 'Icon.jpg' %}">
+    <title>Список товаров</title>
+    <link rel="stylesheet" href="{% static 'styleee.css' %}">
+</head>
+<body>
+
+
+<a href="{% url 'login' %}">Назад</a>
+<br><br>
+<img src="{% static 'Logo.png' %}" alt="Логотип" width="100" height="100">
+<h1>Список товаров</h1>
+
+{% for product in products %}
+<div class="product
+{% if product.stock == 0 %}no_stock{% endif %}
+{% if product.discount > 15 %}big_discount{% endif %}">
+
+    <!-- Фото -->
+   <div class="photo">
+    {% if product.photo == "zaglushka.png" %}
+        <img src="{% static 'zaglushka.png' %}">
+    {% else %}
+        <img src="{% static 'products/' %}{{ product.photo }}">
+    {% endif %}
+    </div>
+
+    <!-- Информация -->
+    <div class="info">
+        <b>{{ product.category.name }} | {{ product.name }}</b><br><br>
+
+        Описание товара: {{ product.description }}<br>
+        Производитель: {{ product.manufacturer.name }}<br>
+        Поставщик: {{ product.supplier.name }}<br>
+
+        Цена:
+        {% if product.discount > 0 %}
+            <span class="old_price">{{ product.price }} ₽</span>
+            <span class="new_price">{{ product.final_price }} ₽</span>
+        {% else %}
+            {{ product.price }} ₽
+        {% endif %}
+        <br>
+
+        Ед. измерения: {{ product.unit }}<br>
+        Количество на складе: {{ product.stock }}
+    </div>
+
+    <!-- Скидка -->
+    <div class="discount">
+        Действующая<br>скидка<br>
+        {{ product.discount }} %
+    </div>
+
+</div>
+{% endfor %}
+
+</body>
+</html>
